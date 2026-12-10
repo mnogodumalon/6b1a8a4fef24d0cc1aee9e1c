@@ -1,0 +1,408 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Neue Mitglieder des Sportvereins Grün-Weiß Süd füllen online den Aufnahmeantrag aus, mit allen Angaben des Papierformulars von Anrede bis Bemerkungen. Dazu gehören die Mehrfachauswahl aus 14 Abteilungen, die Mitgliedsart, die Bankdaten mit SEPA-Mandat in der gewünschten Wortlaut-Beschriftung, die Angaben zum Erziehungsberechtigten bei Jugendlichen, der Notfallkontakt und die drei Einverständnisse. Am Ende unterschreiben sie mit dem Finger. Der Vorstand sieht die eingegangenen Anträge im Überblick und prüft sie.",
+    "outside_users": [
+      {
+        "who": "Antragsteller (neue Mitglieder, bei Jugendlichen die Erziehungsberechtigten)",
+        "does": "füllen den Aufnahmeantrag online aus und unterschreiben mit dem Finger"
+      }
+    ],
+    "roles": [
+      "Vorstand / Mitgliederverwaltung",
+      "Neue Mitglieder (Antragsteller)"
+    ],
+    "main_tasks": [
+      "Aufnahmeanträge online entgegennehmen",
+      "Eingegangene Anträge prüfen und durchsehen",
+      "Anträge nach Abteilung und Mitgliedsart auswerten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Vorstand / Mitgliederverwaltung",
+        "role": "datenverarbeitung",
+        "apps": [
+          "aufnahmeantrag"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "aufnahmeantrag-online",
+      "purpose": "Neue Mitglieder füllen den Aufnahmeantrag online aus: persönliche Angaben, Adresse, Kontakt, gewünschte Abteilungen, Mitgliedsart, Eintrittsdatum, Beitragszahlung und Bankdaten mit SEPA-Mandat. Bei Jugendlichen werden die Angaben zum Erziehungsberechtigten abgefragt, der Spielerpass nur bei vorhandenem Pass. Am Ende folgen Einverständnisse und die Unterschrift mit dem Finger.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [],
+      "creates": [
+        {
+          "entity": "aufnahmeantrag",
+          "fields": {
+            "anrede": "user",
+            "titel": "user",
+            "vorname": "user",
+            "nachname": "user",
+            "geburtsname": "user",
+            "geburtsdatum": "user",
+            "geburtsort": "user",
+            "staatsangehoerigkeit": "user",
+            "beruf": "user",
+            "strasse": "user",
+            "hausnummer": "user",
+            "adresszusatz": "user",
+            "plz": "user",
+            "ort": "user",
+            "ortsteil": "user",
+            "telefon_privat": "user",
+            "telefon_mobil": "user",
+            "email": "user",
+            "abteilungen": "user",
+            "mitgliedsart": "user",
+            "eintrittsdatum": "user",
+            "fruehere_mitgliedschaften": "user",
+            "beitragszahlung": "user",
+            "kontoinhaber": "user",
+            "iban": "user",
+            "bic": "user",
+            "bankname": "user",
+            "sepa_mandat": "user",
+            "erziehungsberechtigter_vorname": "user",
+            "erziehungsberechtigter_nachname": "user",
+            "erziehungsberechtigter_telefon": "user",
+            "spielerpass_vorhanden": "user",
+            "passnummer": "user",
+            "aerztliche_bedenken": "user",
+            "notfallkontakt_vorname": "user",
+            "notfallkontakt_nachname": "user",
+            "notfallkontakt_telefon": "user",
+            "kleidergroesse": "user",
+            "einverstaendnis_fotos": "user",
+            "einverstaendnis_datenschutz": "user",
+            "einverstaendnis_satzung": "user",
+            "herkunft": "user",
+            "bemerkungen": "user",
+            "unterschrift": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [
+            {
+              "field": "erziehungsberechtigter_vorname",
+              "when": "mitgliedsart",
+              "values": [
+                "jugendlicher"
+              ],
+              "op": "in",
+              "required": true,
+              "unheld": ""
+            },
+            {
+              "field": "erziehungsberechtigter_nachname",
+              "when": "mitgliedsart",
+              "values": [
+                "jugendlicher"
+              ],
+              "op": "in",
+              "required": true,
+              "unheld": ""
+            },
+            {
+              "field": "erziehungsberechtigter_telefon",
+              "when": "mitgliedsart",
+              "values": [
+                "jugendlicher"
+              ],
+              "op": "in",
+              "required": true,
+              "unheld": ""
+            },
+            {
+              "field": "passnummer",
+              "when": "spielerpass_vorhanden",
+              "values": [
+                "true"
+              ],
+              "op": "in",
+              "required": true,
+              "unheld": ""
+            }
+          ],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "aufnahmeantrag",
+        "fields": [
+          {
+            "key": "anrede",
+            "required": true
+          },
+          {
+            "key": "titel",
+            "required": false
+          },
+          {
+            "key": "vorname",
+            "required": true
+          },
+          {
+            "key": "nachname",
+            "required": true
+          },
+          {
+            "key": "geburtsname",
+            "required": false
+          },
+          {
+            "key": "geburtsdatum",
+            "required": true
+          },
+          {
+            "key": "geburtsort",
+            "required": false
+          },
+          {
+            "key": "staatsangehoerigkeit",
+            "required": false
+          },
+          {
+            "key": "beruf",
+            "required": false
+          },
+          {
+            "key": "strasse",
+            "required": true
+          },
+          {
+            "key": "hausnummer",
+            "required": true
+          },
+          {
+            "key": "adresszusatz",
+            "required": false
+          },
+          {
+            "key": "plz",
+            "required": true
+          },
+          {
+            "key": "ort",
+            "required": true
+          },
+          {
+            "key": "ortsteil",
+            "required": false
+          },
+          {
+            "key": "telefon_privat",
+            "required": false
+          },
+          {
+            "key": "telefon_mobil",
+            "required": false
+          },
+          {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "abteilungen",
+            "required": true
+          },
+          {
+            "key": "mitgliedsart",
+            "required": true
+          },
+          {
+            "key": "eintrittsdatum",
+            "required": true
+          },
+          {
+            "key": "fruehere_mitgliedschaften",
+            "required": false
+          },
+          {
+            "key": "beitragszahlung",
+            "required": true
+          },
+          {
+            "key": "kontoinhaber",
+            "required": true
+          },
+          {
+            "key": "iban",
+            "required": true
+          },
+          {
+            "key": "bic",
+            "required": false
+          },
+          {
+            "key": "bankname",
+            "required": false
+          },
+          {
+            "key": "sepa_mandat",
+            "required": true
+          },
+          {
+            "key": "erziehungsberechtigter_vorname",
+            "required": true,
+            "when": {
+              "field": "mitgliedsart",
+              "values": [
+                "jugendlicher"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "erziehungsberechtigter_nachname",
+            "required": true,
+            "when": {
+              "field": "mitgliedsart",
+              "values": [
+                "jugendlicher"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "erziehungsberechtigter_telefon",
+            "required": true,
+            "when": {
+              "field": "mitgliedsart",
+              "values": [
+                "jugendlicher"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "spielerpass_vorhanden",
+            "required": false
+          },
+          {
+            "key": "passnummer",
+            "required": true,
+            "when": {
+              "field": "spielerpass_vorhanden",
+              "values": [
+                "true"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "aerztliche_bedenken",
+            "required": false
+          },
+          {
+            "key": "notfallkontakt_vorname",
+            "required": false
+          },
+          {
+            "key": "notfallkontakt_nachname",
+            "required": false
+          },
+          {
+            "key": "notfallkontakt_telefon",
+            "required": false
+          },
+          {
+            "key": "kleidergroesse",
+            "required": false
+          },
+          {
+            "key": "einverstaendnis_fotos",
+            "required": false
+          },
+          {
+            "key": "einverstaendnis_datenschutz",
+            "required": true
+          },
+          {
+            "key": "einverstaendnis_satzung",
+            "required": true
+          },
+          {
+            "key": "herkunft",
+            "required": false
+          },
+          {
+            "key": "bemerkungen",
+            "required": false
+          },
+          {
+            "key": "unterschrift",
+            "required": true
+          }
+        ],
+        "linkRef": null,
+        "shownRef": null,
+        "subject": null,
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {},
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `aufnahmeantrag-online` — you draw its view\nNeue Mitglieder füllen den Aufnahmeantrag online aus: persönliche Angaben, Adresse, Kontakt, gewünschte Abteilungen, Mitgliedsart, Eintrittsdatum, Beitragszahlung und Bankdaten mit SEPA-Mandat. Bei Jugendlichen werden die Angaben zum Erziehungsberechtigten abgefragt, der Spielerpass nur bei vorhandenem Pass. Am Ende folgen Einverständnisse und die Unterschrift mit dem Finger.\n\n## The owner's words (read for what the page should feel and say — the plan above decides what it DOES)\n> Aufnahmeantrag für unseren Sportverein „Grün-Weiß Süd 🏃‍♀️⚽“. Neue Mitglieder füllen online den Antrag aus, wir brauchen alles, was bisher auf dem Papierformular steht: Anrede, Titel, Vorname, Nachname, Geburtsname, Geburtsdatum, Geburtsort, Staatsangehörigkeit, Straße, Hausnummer, Adresszusatz, PLZ, Ort, Ortsteil, Telefon privat, Telefon mobil, E-Mail, Beruf, gewünschte Abteilungen (Mehrfachauswahl aus 14: Fußball, Handball, Leichtathletik, Turnen, Tischtennis, Badminton, Schwimmen, Volleyball, Basketball, Judo, Karate, Yoga, Seniorensport, Kinderturnen), Mitgliedsart (Erwachsener, Jugendlicher, Familie, Fördermitglied, Ehrenmitglied auf Antrag), Eintrittsdatum, Beitragszahlung (jährlich/halbjährlich), Kontoinhaber, IBAN, BIC, Bankname, SEPA-Mandat erteilt (ja/nein), bei Jugendlichen Name und Telefon eines Erziehungsberechtigten, frühere Vereinsmitgliedschaften, Spielerpass vorhanden, Passnummer, ärztliche Bedenken, Notfallkontakt Name/Telefon, Kleidergröße, Einverständnis Fotos auf der Webseite, Einverständnis Datenschutz, Einverständnis Satzung, „Wie haben Sie von uns erfahren?“, Bemerkungen, und die Feldbeschriftung für das SEPA-Feld soll wörtlich lauten: „Ich ermächtige den Ve\n\n## Your hook — everything the page DOES is in it\n`import { useAufnahmeantragOnlinePage } from '@/lib/journey/pages/AufnahmeantragOnline';` then `const page = useAufnahmeantragOnlinePage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/AufnahmeantragOnlineView.tsx` with `export default function AufnahmeantragOnlineView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`AufnahmeantragOnlinePage` and the view models it returns).\n- The reference: `src/components/public/DesignedEntry.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · empty (nothing to choose) · open · sent — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading`, `page.lead` (the owner's words), `page.facts` (what the page says about its record) — and `page.entry` — the shown record, the visitor's input (`page.entry.form`, its wizard and picks), the send, what was sent, the entries so far.\n\n## What the visitor fills — `aufnahmeantrag`, through `page.entry`\n- `anrede` „Anrede“ (required): `<Bound form={page.entry.form} name=… />`\n- `titel` „Titel“: `<Bound form={page.entry.form} name=… />`\n- `vorname` „Vorname“ (required): `<Bound form={page.entry.form} name=… />`\n- `nachname` „Nachname“ (required): `<Bound form={page.entry.form} name=… />`\n- `geburtsname` „Geburtsname“: `<Bound form={page.entry.form} name=… />`\n- `geburtsdatum` „Geburtsdatum“ (required): `<Bound form={page.entry.form} name=… />`\n- `geburtsort` „Geburtsort“: `<Bound form={page.entry.form} name=… />`\n- `staatsangehoerigkeit` „Staatsangehörigkeit“: `<Bound form={page.entry.form} name=… />`\n- `beruf` „Beruf“: `<Bound form={page.entry.form} name=… />`\n- `strasse` „Straße“ (required): `<Bound form={page.entry.form} name=… />`\n- `hausnummer` „Hausnummer“ (required): `<Bound form={page.entry.form} name=… />`\n- `adresszusatz` „Adresszusatz“: `<Bound form={page.entry.form} name=… />`\n- `plz` „PLZ“ (required): `<Bound form={page.entry.form} name=… />`\n- `ort` „Ort“ (required): `<Bound form={page.entry.form} name=… />`\n- `ortsteil` „Ortsteil“: `<Bound form={page.entry.form} name=… />`\n- `telefon_privat` „Telefon privat“: `<Bound form={page.entry.form} name=… />`\n- `telefon_mobil` „Telefon mobil“: `<Bound form={page.entry.form} name=… />`\n- `email` „E-Mail“ (required): `<Bound form={page.entry.form} name=… />`\n- `abteilungen` „Gewünschte Abteilungen“ (required): `<Bound form={page.entry.form} name=… />`\n- `mitgliedsart` „Mitgliedsart“ (required): `<Bound form={page.entry.form} name=… />`\n- `eintrittsdatum` „Eintrittsdatum“ (required): `<Bound form={page.entry.form} name=… />`\n- `fruehere_mitgliedschaften` „Frühere Vereinsmitgliedschaften“: `<Bound form={page.entry.form} name=… />`\n- `beitragszahlung` „Beitragszahlung“ (required): `<Bound form={page.entry.form} name=… />`\n- `kontoinhaber` „Kontoinhaber“ (required): `<Bound form={page.entry.form} name=… />`\n- `iban` „IBAN“ (required): `<Bound form={page.entry.form} name=… />`\n- `bic` „BIC“: `<Bound form={page.entry.form} name=… />`\n- `bankname` „Bankname“: `<Bound form={page.entry.form} name=… />`\n- `sepa_mandat` „Ich ermächtige den Verein Grün-Weiß Süd, Zahlungen von meinem Konto mittels Lastschrift einzuziehen, und weise mein Kreditinstitut an, die Lastschriften einzulösen“ (required): `<Bound form={page.entry.form} name=… />`\n- `erziehungsberechtigter_vorname` „Vorname des Erziehungsberechtigten“ (required): `<Bound form={page.entry.form} name=… />`\n- `erziehungsberechtigter_nachname` „Nachname des Erziehungsberechtigten“ (required): `<Bound form={page.entry.form} name=… />`\n- `erziehungsberechtigter_telefon` „Telefon des Erziehungsberechtigten“ (required): `<Bound form={page.entry.form} name=… />`\n- `spielerpass_vorhanden` „Spielerpass vorhanden“: `<Bound form={page.entry.form} name=… />`\n- `passnummer` „Passnummer“ (required): `<Bound form={page.entry.form} name=… />`\n- `aerztliche_bedenken` „Ärztliche Bedenken“: `<Bound form={page.entry.form} name=… />`\n- `notfallkontakt_vorname` „Notfallkontakt Vorname“: `<Bound form={page.entry.form} name=… />`\n- `notfallkontakt_nachname` „Notfallkontakt Nachname“: `<Bound form={page.entry.form} name=… />`\n- `notfallkontakt_telefon` „Notfallkontakt Telefon“: `<Bound form={page.entry.form} name=… />`\n- `kleidergroesse` „Kleidergröße“: `<Bound form={page.entry.form} name=… />`\n- `einverstaendnis_fotos` „Ich bin damit einverstanden, dass Fotos von mir auf der Webseite des Vereins veröffentlicht werden“: `<Bound form={page.entry.form} name=… />`\n- `einverstaendnis_datenschutz` „Ich bin mit der Verarbeitung meiner Daten gemäß Datenschutzerklärung einverstanden“ (required): `<Bound form={page.entry.form} name=… />`\n- `einverstaendnis_satzung` „Ich erkenne die Satzung des Vereins an“ (required): `<Bound form={page.entry.form} name=… />`\n- `herkunft` „Wie haben Sie von uns erfahren?“: `<Bound form={page.entry.form} name=… />`\n- `bemerkungen` „Bemerkungen“: `<Bound form={page.entry.form} name=… />`\n- `unterschrift` „Unterschrift mit dem Finger“ (required): `<Bound form={page.entry.form} name=… />`\n- A field with a custom part (`page.entry.fieldBlock(key)`) and every `page.entry.displayBlocks` entry are drawn through `<CustomSlot>` exactly as the reference does — never redrawn by hand.\n\n## Built like a flow page — steps, „Prüfen“, the sent screen\n- `page.entry.wizard` is set: `steps` (the fields of each input step), `step`, `go(n)`, `check()`, `pickStep`, `kinds`, `draftKey`, `review`. Draw it like a flow page — the reference's wizard branch is the pattern to copy:\n  - `<IntentWizardShell currentStep={wizard.step} onStepChange={wizard.go} forms={[page.entry.form]} draftKey={wizard.draftKey}>` with ONE `<WizardStep label=…>` per `wizard.steps` entry, in that order — never a step of your own, never one under a condition;\n  - each input step: its fields, then `<StepNav onNext={wizard.check} />` (the record to pick on `wizard.pickStep`);\n  - `wizard.kinds[i]` says WHOSE fields step i asks: 'main' → `page.entry.form`; 'parent' → `page.entry.parent.form` (title `page.entry.parent.label`); 'children' / 'also' → `page.entry.children` / `page.entry.also`, drawn exactly as the reference draws them. A step drawn with another record's form is empty and its „Weiter“ refuses — the visitor is stuck;\n  - then the `<WizardStep label=\"Prüfen\">` with `<SummaryStep forms={[page.entry.form]} submit={page.entry.submit} variants={[{ id: 'send', label: …, confirm: () => page.entry.send() }]} />` — the send is only there;\n  - `page.state === 'sent'`: the success screen (`data-journey-success`, what was sent from `page.entry.sent`, `page.entry.another()` as a small second button `data-journey-again`) — the form is gone.\n- Never one flat form with every field: check-public and render-smoke refuse it.\n- Next to the send button: `page.entry.blocked` (why the send stopped where no field says it) and `page.entry.submit.error` — each in a `role=\"alert\"` paragraph. A send that stops says why.\n\n- Step titles: `page.stepTitles[n - 1]` for input step n — as the `<WizardStep label>` (the shell draws it as the step's heading: no heading of your own, V2 on 0.0.680 showed every title twice) and on the „Weiter“ that leads to it; never „Schritt n“ where a title is given (V2 on 0.0.678).\n\n## The planned words — use them as they stand\n- These are the texts the plan decided for this page; where one is given, it is the text (translate nothing, add no second sentence that says the same):\n- the lead under the heading: „Füllen Sie den Aufnahmeantrag in wenigen Schritten aus und unterschreiben Sie am Ende mit dem Finger.“\n- the sentence above the form: „Ihre Angaben für die Mitgliedschaft bei Grün-Weiß Süd“\n- the send button: „Antrag absenden“\n- the thanks after the send: „Vielen Dank, Ihr Aufnahmeantrag ist bei uns eingegangen.“\n- the button for another entry: „Weiteren Antrag stellen“\n- label of `abteilungen`: „Gewünschte Abteilungen (Mehrfachauswahl)“\n- placeholder of `titel`: „z. B. Dr.“\n- placeholder of `geburtsname`: „Nur falls abweichend“\n- placeholder of `adresszusatz`: „z. B. Hinterhaus, 2. Etage“\n- placeholder of `email`: „name@beispiel.de“\n- placeholder of `fruehere_mitgliedschaften`: „Vereine und Zeiträume“\n- placeholder of `iban`: „DE00 0000 0000 0000 0000 00“\n- placeholder of `aerztliche_bedenken`: „Allergien, Einschränkungen, Medikamente“\n- placeholder of `herkunft`: „z. B. Freunde, Website, Schule“\n- placeholder of `bemerkungen`: „Was möchten Sie uns noch mitteilen?“\n\n## Rules\n- Say nothing the page does not hold: no promise (a reply, a confirmation mail, a callback, a deadline), no claim about availability, prices or rules unless it comes from the hook's data or a control the visitor sees. Wrong: „Wir melden uns innerhalb von 24 Stunden.“ Right: the planned thanks, or what `page.entry.sent` shows.\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/AufnahmeantragOnlineView.tsx` must print `check-staging: OK`.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "aufnahmeantrag-einwilligung-pruefen",
+      "purpose": "Leert die E-Mail in aufnahmeantrag, wenn „Ich bin mit der Verarbeitung meiner Daten gemäß Datenschutzerklärung einverstanden“ nicht gesetzt ist (Datenschutz)"
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Anträge durchsehen, suchen und sortieren",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Anträge als Liste oder Tabelle weitergeben",
+      "feature": "csv_json_export"
+    },
+    {
+      "wish": "Übersicht der Anträge je Mitgliedsart oder Beitragszahlung",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {},
+  "dashboard": {
+    "focus": [
+      "Neueste Aufnahmeanträge mit Name, Mitgliedsart und Eintrittsdatum",
+      "Anzahl der Anträge je Mitgliedsart",
+      "Anträge von Jugendlichen mit Angaben zum Erziehungsberechtigten"
+    ],
+    "hints": [
+      "Die Anträge kommen über die öffentliche Seite herein; im Überblick werden sie nur gelesen und geprüft."
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

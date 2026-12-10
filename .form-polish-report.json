@@ -1,0 +1,12 @@
+{
+  "entities": {
+    "Aufnahmeantrag": {
+      "placeholders_set": 30,
+      "defaults_keys": [
+        "eintrittsdatum"
+      ],
+      "computed_keys": [],
+      "reason": "Reiner Antragsdatensatz ohne numerische Felder, daher keine Formeln."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "pages": {
+    "en": {
+      "Abteilung": "Department",
+      "Anträge gesamt": "Total applications",
+      "Anträge je Abteilung": "Applications by department",
+      "Anträge je Mitgliedsart": "Applications by membership type",
+      "Eintritt": "Entry date",
+      "Erziehungsberechtigte/r fehlt": "Legal guardian missing",
+      "Jugendliche — Erziehungsberechtigte": "Minors — legal guardians",
+      "Keine Anträge für diese Auswahl.": "No applications for this selection.",
+      "Keine Anträge von Jugendlichen.": "No applications from minors.",
+      "Mitgliedsart": "Membership type",
+      "Neu (7 Tage)": "New (7 days)",
+      "Neueste Aufnahmeanträge": "Latest membership applications",
+      "Noch kein Antrag eingegangen — teile den Link zum Online-Antrag.": "No applications received yet — share the link to the online application.",
+      "Ohne Datenschutz/Satzung": "Without privacy policy/bylaws",
+      "Online-Antrag teilen": "Share online application",
+      "Zuletzt beantragt: {0} — {1} in den letzten 7 Tagen.": "Last applied: {0} — {1} in the last 7 days.",
+      "Zuletzt beantragt: {0}. Seit einer Woche ist nichts Neues eingegangen.": "Last applied: {0}. Nothing new has been received for a week."
+    }
+  },
+  "v": 1
+}
